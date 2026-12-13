@@ -1,4 +1,4 @@
-<!doctype html><html lang=en-GB><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Math Stories"><meta name="theme-color" content="#fff2d5"><title>Math Stories · Rowan and the Runaway Plums</title>
+<!doctype html><html lang=en-GB><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./book.webmanifest"><meta name="apple-mobile-web-app-title" content="Math Stories"><meta name="theme-color" content="#fff2d5"><title>Math Stories · Rowan and the Runaway Plums</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#482812;background:#194941;font:clamp(18px,2.1vw,27px)/1.43 Georgia,serif}main{max-width:1430px;margin:auto;background:radial-gradient(ellipse,#fffbed,#fae7c2);height:100vh;height:100dvh;overflow:auto;display:flex;flex-direction:column}button{cursor:pointer;font:inherit;font-size:clamp(16px,1.8vw,23px);background:linear-gradient(#11645c,#094740);color:#fff7dc;padding:9px 18px;border:2px solid #dca756;border-radius:40px;min-height:48px;box-shadow:0 3px 5px #49270730;touch-action:manipulation}button:active{transform:translateY(2px)}button:focus-visible{outline:4px solid #b34c22}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 3%}small{font-size:.65em;letter-spacing:.08em;color:#795124}h1,h2,p{margin:0 0 .65em}h2{font-size:1.55em;line-height:1.1;color:#11564e}section{display:flex;align-items:center;flex:1;min-height:0;padding:0 3%;gap:4%}article{width:48%;max-height:100%;overflow:auto;padding:10px 0}figure{margin:0;flex:1;aspect-ratio:1;max-height:100%;background:center/300% 200% var(--sheet);border-radius:48% 48% 12px 12px / 24% 24% 12px 12px;box-shadow:0 0 0 3px #fff4d7,0 0 0 5px #ca9a50;overflow:hidden}figure.tall{background-image:var(--rowan);background-size:303% auto;background-repeat:no-repeat;background-color:#f9dfad;aspect-ratio:.79;flex:none;width:43%}
 .home{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(#fff4dc99,#fff4dc22),var(--sheet) 50% 16% / 300% auto;min-height:490px}
@@ -59,7 +59,7 @@ main{position:relative}
 .home:has(.bookmark) .book{width:min(36vh,75vw,420px);font-size:clamp(20px,3.5vh,40px)}
 .reading header{flex-wrap:wrap;gap:6px}
 @media(max-width:780px){.reading header button{font-size:16px;padding:5px 9px}.reading header div{flex-wrap:wrap;justify-content:center}}
-.quantity{color:#075e56;font-weight:bold;font-size:1.14em;line-height:1;font-variant-numeric:lining-nums}
+.quantity{color:#075e56;font-weight:bold;font-size:1.14em;line-height:1;font-variant-numeric:lining-nums}.appGuide{max-width:540px;padding:32px;border-radius:22px}
 html,body{width:100%;height:100%;overscroll-behavior:none}
 main{max-width:none;height:100vh;height:100dvh}
 html:fullscreen,html:-webkit-full-screen{background:#fff2d5}
@@ -222,7 +222,7 @@ if(n<0){main.innerHTML='<div class=home><h1>Math Stories</h1><button class=book 
 let quiz=n===9, end=n===10, [pic,title,story,next]=pages[end?9:Math.min(n,8)]
 if(quiz){title=questions[q][0];pic=8;if(!preview){value='';ok=false}}
 if(!preview)reading=title+'. '+(quiz?'':story.replaceAll('|',' ').replace(/[1-6]/g,d=>['','one','two','three','four','five','six'][d]))
-main.innerHTML='<header>'+btn('‹ Library','go(-1)')+btn('Full screen','toggleSize()')+'<small>'+(quiz?'Question '+(q+1)+' of 4':end?'Epilogue':'Page '+(n+1)+' of 9')+'</small><div><button id=voice onclick="speak()">Read aloud</button>'+(n<9?'<button id=through onclick="speak(true)">Read through</button>':'')+'<button id=speed onclick="pace()">'+(slow?'Slower':'Normal')+'</button></div></header><section><article><h2>'+title+'</h2>'+(quiz?'<output aria-label="Answer"></output><aside role=status>Tap the number stones.</aside>':story.split('|').map(s=>'<p>'+s.replace(/([1-6]) /g,(_,d)=>'<strong class=quantity>'+d+'</strong>&nbsp;')+'</p>').join('')+(next?'<small>'+next+'</small>':''))+'</article>'+art(pic)+'</section>'+(quiz?'<div class=stones>'+Array.from('0123456789',(d,k)=>'<button style="--ink:'+['#164876','#9a3120','#865310','#456126','#08625c','#68396e'][k%6]+'" onclick="digit('+k+')">'+d+'</button>').join('')+'</div><nav>'+btn('‹ Story','go(8)')+btn('Hint','hint()')+btn('Slate','slate()')+btn('Fruit','fruit()')+btn('Erase','digit(-1)')+'<button id=check onclick="check()">Check</button></nav>':'<footer>'+btn('← Back','turn(-1)')+'<button class=motion onclick="togglePaper()">'+(reduced()?'Animation: off':'Animation: on')+'</button>'+btn(end?'Read again':n===8?'Help Rowan →':'Next →',end?'fresh()':'turn(1)')+'</footer>')
+main.innerHTML='<header>'+btn('‹ Library','go(-1)')+viewControl()+'<small>'+(quiz?'Question '+(q+1)+' of 4':end?'Epilogue':'Page '+(n+1)+' of 9')+'</small><div><button id=voice onclick="speak()">Read aloud</button>'+(n<9?'<button id=through onclick="speak(true)">Read through</button>':'')+'<button id=speed onclick="pace()">'+(slow?'Slower':'Normal')+'</button></div></header><section><article><h2>'+title+'</h2>'+(quiz?'<output aria-label="Answer"></output><aside role=status>Tap the number stones.</aside>':story.split('|').map(s=>'<p>'+s.replace(/([1-6]) /g,(_,d)=>'<strong class=quantity>'+d+'</strong>&nbsp;')+'</p>').join('')+(next?'<small>'+next+'</small>':''))+'</article>'+art(pic)+'</section>'+(quiz?'<div class=stones>'+Array.from('0123456789',(d,k)=>'<button style="--ink:'+['#164876','#9a3120','#865310','#456126','#08625c','#68396e'][k%6]+'" onclick="digit('+k+')">'+d+'</button>').join('')+'</div><nav>'+btn('‹ Story','go(8)')+btn('Hint','hint()')+btn('Slate','slate()')+btn('Fruit','fruit()')+btn('Erase','digit(-1)')+'<button id=check onclick="check()">Check</button></nav>':'<footer>'+btn('← Back','turn(-1)')+'<button class=motion onclick="togglePaper()">'+(reduced()?'Animation: off':'Animation: on')+'</button>'+btn(end?'Read again':n===8?'Help Rowan →':'Next →',end?'fresh()':'turn(1)')+'</footer>')
 }
 function msg(s){document.querySelector('aside').textContent=s}
 function digit(d){if(ok)return;value=d<0?value.slice(0,-1):value.length<2?value+d:value;document.querySelector('output').textContent=value;msg('')}
@@ -274,6 +274,20 @@ fruit()
 
 let gesture=null,anim=null
 
+
+const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform+' '+navigator.userAgent)&&navigator.maxTouchPoints>1)
+function standalone(){return navigator.standalone||matchMedia('(display-mode: standalone)').matches}
+function viewControl(){
+ if(standalone())return ''
+ if(!appleTouch)return btn('Full screen','toggleSize()')
+ return btn('App view','appGuide()')
+}
+function appGuide(){
+ stop()
+ dlg.className='appGuide'
+ dlg.innerHTML='<h2>Read from the Home Screen</h2><p>In Safari, tap Share, then Add to Home Screen. You may need to tap More first.</p><p>Turn on Open as Web App if shown, then tap Add. Open Math Stories from its new icon.</p>'+btn('Back to the book','dlg.close()')
+ dlg.showModal()
+}
 function fullscreen(){
  const el=document.documentElement
  const api=el.requestFullscreen||el.webkitRequestFullscreen
@@ -286,7 +300,7 @@ function toggleSize(){
  main.classList.remove('tools');document.activeElement.blur()
 }
 function openBook(){
- fullscreen()
+ if(!appleTouch)fullscreen()
  go(mark)
  if(!reduced()&&main.animate)main.animate([{opacity:.45,transform:'perspective(1700px) rotateY(-18deg) scale(.84)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out'})
 }
