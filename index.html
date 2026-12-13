@@ -59,7 +59,7 @@ main{position:relative}
 .home:has(.bookmark) .book{width:min(36vh,75vw,420px);font-size:clamp(20px,3.5vh,40px)}
 .reading header{flex-wrap:wrap;gap:6px}
 @media(max-width:780px){.reading header button{font-size:16px;padding:5px 9px}.reading header div{flex-wrap:wrap;justify-content:center}}
-
+.quantity{color:#075e56;font-weight:bold;font-size:1.14em;line-height:1;font-variant-numeric:lining-nums}
 html,body{width:100%;height:100%;overscroll-behavior:none}
 main{max-width:none;height:100vh;height:100dvh}
 html:fullscreen,html:-webkit-full-screen{background:#fff2d5}
@@ -131,16 +131,16 @@ html:fullscreen,html:-webkit-full-screen{background:#fff2d5}
 const pages=[
 [0,'A very special morning','Rowan woke to birdsong. Then she remembered. Today was the Great Harvest Festival!|Downstairs, the kitchen smelt of warm bread. “Will you gather some fruit for my compote?” Grandmother asked.|Rowan loved helping. She took her little wicker basket from its hook and skipped outside.'],
 [1,'The orchard meadow','Beyond the wooden gate, dewdrops sparkled on the grass. Beneath the old oak stood a large, empty harvest basket.|Rowan would carry fruit to it in her little basket, one journey at a time.|“Well, little Robin,” she said to the bird on the fence, “we’d better get started!”'],
-[2,'A basket full of goodness','Rowan twisted five rosy apples from their stems. Then she nestled four golden pears among them.|There was just enough room for four purple plums. She laid them carefully on top.|Full to the brim! Humming a tune, she set off for the oak.'],
-[6,'The runaway plum','One round plum wobbled to the left. Then to the right. Rowan stepped over a root and…|Plop! One little plum bounced twice and rolled into the long grass.|The robin saw it. Rowan didn’t. She was humming too loudly to hear his warning.'],
+[2,'A basket full of goodness','Rowan twisted 5 rosy apples from their stems. Then she nestled 4 golden pears among them.|There was just enough room for 4 purple plums. She laid them carefully on top.|Full to the brim! Humming a tune, she set off for the oak.'],
+[6,'The runaway plum','A round plum wobbled to the left. Then to the right. Rowan stepped over a root and…|Plop! 1 little plum slipped out of the basket, bounced twice and rolled into the long grass.|The robin saw it. Rowan didn’t. She was humming too loudly to hear his warning.'],
 [3,'Under the oak','Rowan tipped everything left in her little basket into the big harvest basket.|“Still plenty of room!” she said. She swung her empty basket over her arm and headed back to the trees.'],
-[4,'One more journey','This time Rowan began with three golden pears. She tucked six rosy apples beside them and picked two purple plums.|On the way back, a butterfly with blue and gold wings fluttered past her nose.|“Where are you going, little butterfly?”'],
+[4,'One more journey','This time Rowan began with 3 golden pears. She tucked 6 rosy apples beside them and picked 2 purple plums.|On the way back, a butterfly with blue and gold wings fluttered past her nose.|“Where are you going, little butterfly?”'],
 [7,'A little tumble','Rowan watched the butterfly instead of her feet. Her boot caught in a tussock of grass and… whoops!|The fruit scattered among the daisies. Rowan sat quite still. Then she felt the empty basket on her head and began to giggle.'],
-[9,'Among the daisies','Rowan searched under the leaves and behind the stones. She found all the pears, but two apples were missing. One plum was missing too.|“Perhaps the mice will enjoy them.”|Back at the oak, she emptied all the fruit she had found into the big basket.'],
+[9,'Among the daisies','Rowan searched under the leaves and behind the stones. She found all the pears, but 2 apples were missing. 1 plum was missing too.|“Perhaps the mice will enjoy them.”|Back at the oak, she emptied all the fruit she had found into the big basket.'],
 [8,'Grandmother’s question','Grandmother came down the path with a folded cloth. Rowan told her all about the tumble. Above them the robin chirped. He knew a little more!|Grandmother covered the big basket. “Can we work out what’s inside?”|Rowan closed her eyes and imagined both journeys. Can you help her?'],
 [5,'Wait for me!','Just then, Willow came down the path pulling a wooden cart. It held fruit, sunflowers and a mysterious parcel wrapped in red and white checks.|“I think we have a little more counting to do,” Grandmother laughed.|The robin flew ahead towards the cottage.','Next time · Willow and the Mysterious Parcel']
 ]
-const questions=[['How many pieces of fruit are in the big basket altogether?',20,'Think of the two journeys. How many pieces made it back each time?'],['How many apples are in the big basket?',9,'She picked five, then six. Two went missing in the tumble.'],['How many pears are in the big basket?',7,'She picked four, then three. All the pears came back.'],['How many plums are in the big basket?',4,'She picked four, then two. Remember the runaway plum and the tumble.']]
+const questions=[['How many pieces of fruit are in the big basket altogether?',20,'Think of the 2 journeys. How many pieces made it back each time?'],['How many apples are in the big basket?',9,'She picked 5 apples, then 6 more. She lost 2 in the tumble.'],['How many pears are in the big basket?',7,'She picked 4, then 3. All the pears came back.'],['How many plums are in the big basket?',4,'She picked 4, then 2. Remember the runaway plum and the tumble.']]
 const main=document.querySelector('main'),dlg=document.querySelector('dialog'),synth=window.speechSynthesis
 let slow=false;let i=-1,q=0,value='',ok=false,reading='',talk
 const btn=(name,action)=>'<button onclick="'+action+'">'+name+'</button>'
@@ -221,15 +221,15 @@ function draw(n,main,preview=false){main.className=n>=0&&n!==9?"reading":"";main
 if(n<0){main.innerHTML='<div class=home><h1>Math Stories</h1><button class=book onclick="openBook()">Rowan and the<br>Runaway Plums<span class=cover></span></button><div class=wood></div>'+(mark?'<div class=bookmark onclick="openBook()">Continue · '+(mark===9?'Question '+(q+1):mark===10?'Epilogue':'Page '+(mark+1))+'</div>'+btn('Start again','fresh()'):'')+'</div>';return}
 let quiz=n===9, end=n===10, [pic,title,story,next]=pages[end?9:Math.min(n,8)]
 if(quiz){title=questions[q][0];pic=8;if(!preview){value='';ok=false}}
-if(!preview)reading=title+'. '+(quiz?'':story.replaceAll('|',' '))
-main.innerHTML='<header>'+btn('‹ Library','go(-1)')+btn('Full screen','toggleSize()')+'<small>'+(quiz?'Question '+(q+1)+' of 4':end?'Epilogue':'Page '+(n+1)+' of 9')+'</small><div><button id=voice onclick="speak()">Read aloud</button>'+(n<9?'<button id=through onclick="speak(true)">Read through</button>':'')+'<button id=speed onclick="pace()">'+(slow?'Slower':'Normal')+'</button></div></header><section><article><h2>'+title+'</h2>'+(quiz?'<output aria-label="Answer"></output><aside role=status>Tap the number stones.</aside>':story.split('|').map(s=>'<p>'+s+'</p>').join('')+(next?'<small>'+next+'</small>':''))+'</article>'+art(pic)+'</section>'+(quiz?'<div class=stones>'+Array.from('0123456789',(d,k)=>'<button style="--ink:'+['#164876','#9a3120','#865310','#456126','#08625c','#68396e'][k%6]+'" onclick="digit('+k+')">'+d+'</button>').join('')+'</div><nav>'+btn('‹ Story','go(8)')+btn('Hint','hint()')+btn('Slate','slate()')+btn('Fruit','fruit()')+btn('Erase','digit(-1)')+'<button id=check onclick="check()">Check</button></nav>':'<footer>'+btn('← Back','turn(-1)')+'<button class=motion onclick="togglePaper()">'+(reduced()?'Animation: off':'Animation: on')+'</button>'+btn(end?'Read again':n===8?'Help Rowan →':'Next →',end?'fresh()':'turn(1)')+'</footer>')
+if(!preview)reading=title+'. '+(quiz?'':story.replaceAll('|',' ').replace(/[1-6]/g,d=>['','one','two','three','four','five','six'][d]))
+main.innerHTML='<header>'+btn('‹ Library','go(-1)')+btn('Full screen','toggleSize()')+'<small>'+(quiz?'Question '+(q+1)+' of 4':end?'Epilogue':'Page '+(n+1)+' of 9')+'</small><div><button id=voice onclick="speak()">Read aloud</button>'+(n<9?'<button id=through onclick="speak(true)">Read through</button>':'')+'<button id=speed onclick="pace()">'+(slow?'Slower':'Normal')+'</button></div></header><section><article><h2>'+title+'</h2>'+(quiz?'<output aria-label="Answer"></output><aside role=status>Tap the number stones.</aside>':story.split('|').map(s=>'<p>'+s.replace(/([1-6]) /g,(_,d)=>'<strong class=quantity>'+d+'</strong>&nbsp;')+'</p>').join('')+(next?'<small>'+next+'</small>':''))+'</article>'+art(pic)+'</section>'+(quiz?'<div class=stones>'+Array.from('0123456789',(d,k)=>'<button style="--ink:'+['#164876','#9a3120','#865310','#456126','#08625c','#68396e'][k%6]+'" onclick="digit('+k+')">'+d+'</button>').join('')+'</div><nav>'+btn('‹ Story','go(8)')+btn('Hint','hint()')+btn('Slate','slate()')+btn('Fruit','fruit()')+btn('Erase','digit(-1)')+'<button id=check onclick="check()">Check</button></nav>':'<footer>'+btn('← Back','turn(-1)')+'<button class=motion onclick="togglePaper()">'+(reduced()?'Animation: off':'Animation: on')+'</button>'+btn(end?'Read again':n===8?'Help Rowan →':'Next →',end?'fresh()':'turn(1)')+'</footer>')
 }
 function msg(s){document.querySelector('aside').textContent=s}
 function digit(d){if(ok)return;value=d<0?value.slice(0,-1):value.length<2?value+d:value;document.querySelector('output').textContent=value;msg('')}
 function hint(){if(!ok)msg(questions[q][2])}
 function check(){if(ok){if(q===3)go(10);else{remember();i=8;q++;go(9)}return}
 if(!value||+value!==questions[q][1]){msg('Try once more. You can ask for a hint.');value='';document.querySelector('output').textContent='';return}
-ok=true;msg(['Yes! Both journeys brought back twenty pieces.','Nine apples for the compote.','Seven pears, every one of them!','Four plums! Someone is coming down the path…'][q]);document.querySelector('#check').textContent=q===3?'Meet Willow →':'Next →'}
+ok=true;msg(['Yes! Both journeys brought back 20 pieces.','9 apples for the compote.','7 pears, every one of them!','4 plums! Someone is coming down the path…'][q]);document.querySelector('#check').textContent=q===3?'Meet Willow →':'Next →'}
 let saved={};function slate(){stop();dlg.className='';dlg.innerHTML=questions[q][0]+'<canvas width=1600 height=900></canvas>'+btn('Rub out','wipe()')+btn('Back to stones','dlg.close()');dlg.showModal();let c=dlg.querySelector('canvas'),x=c.getContext('2d');x.strokeStyle='#fff6db';x.lineWidth=6;x.lineCap='round';window.wipe=()=>x.clearRect(0,0,1600,900)
 if(saved[q])x.putImageData(saved[q],0,0);dlg.onclose=()=>{saved[q]=x.getImageData(0,0,1600,900);dlg.onclose=null};function point(e){return [e.offsetX*1600/c.clientWidth,e.offsetY*900/c.clientHeight]}
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...point(e))};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){x.lineTo(...point(e));x.stroke()}}}
@@ -241,7 +241,7 @@ return '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="url(#paint'+j+')
 function fruit(){
 stop()
 const finished=stage===2, p=piles[trip]
-const prompts=[['Put five apples, four pears and four plums in Rowan’s basket.','One plum rolled away. Tap it in the basket to leave it in the grass.'],['Put three pears, six apples and two plums in the basket.','After the tumble, two apples and one plum were missing. Tap them to take them out.']]
+const prompts=[['Put 5 apples, 4 pears and 4 plums in Rowan’s basket.','1 plum rolled away. Tap it in the basket to leave it in the grass.'],['Put 3 pears, 6 apples and 2 plums in the basket.','After the tumble, 2 apples and 1 plum were missing. Tap them to take them out.']]
 dlg.className='harvest'
 dlg.innerHTML='<svg width="0" height="0" style="position:absolute"><defs>'+[['#ffd47c','#dc4026','#921c20'],['#fff2a0','#e5ae2c','#8c9129'],['#eed3ff','#854785','#39214c']].map((a,j)=>'<radialGradient id="paint'+j+'" cx="36%" cy="32%" r="72%">'+a.map((c,k)=>'<stop offset="'+k/2+'" stop-color="'+c+'"/>').join('')+'</radialGradient>').join('')+'</defs></svg><small>THE ORCHARD MEADOW</small><h2>'+(finished?'The harvest basket':trip?'The second journey':'The first journey')+'</h2><div>'+(finished?'Count the fruit from both journeys.':prompts[trip][stage])+'</div>'+
 (!finished?'<nav>'+names.map((s,j)=>'<button data-pick="'+j+'">'+icon(j)+s+'</button>').join('')+'</nav>':'')+
@@ -385,3 +385,4 @@ document.onkeydown=e=>{
 }
 restore();go(-1)
 </script></html>
+
